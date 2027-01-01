@@ -63,10 +63,7 @@ namespace PoochyEnabledTool.Helpers
             long addr = ReadLong(
                 source,
                 pointerOffset,
-                new IntegerFormat(
-                    ByteLength.Bytes4,
-                    ByteSignedness.Unsigned,
-                    ByteOrder.LittleEndian));
+                IntegerFormat.PointerFormat);
 
             return addr == 0L // null pointer
                     ? InvalidConstant.Val
@@ -84,10 +81,7 @@ namespace PoochyEnabledTool.Helpers
 
             source.WriteLong(
                 pointerOffset,
-                new IntegerFormat(
-                    ByteLength.Bytes4,
-                    ByteSignedness.Unsigned,
-                    ByteOrder.LittleEndian),
+                IntegerFormat.PointerFormat,
                 addr);
         }
     }
