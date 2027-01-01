@@ -47,4 +47,10 @@ namespace PoochyEnabledTool.Helpers
         LittleEndian,
         BigEndian,
     }
+
+    public enum StringLength
+    {
+        Max,
+        Allowed,
+    }
 }
