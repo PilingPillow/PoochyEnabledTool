@@ -69,10 +69,26 @@ namespace PoochyEnabledTool.Helpers
                     ByteOrder.LittleEndian));
 
             return addr == 0L // null pointer
-                || addr < BinaryConstant.BaseAddr
-                || BinaryConstant.EndAddr < addr
                     ? InvalidConstant.Val
                     : (int)(addr - BinaryConstant.BaseAddr);
+        }
+
+        public static void WritePointer(
+            this byte[] source,
+            int pointerOffset,
+            int value)
+        {
+            long addr = value == InvalidConstant.Val
+                ? 0L
+                : value + BinaryConstant.BaseAddr;
+
+            source.WriteLong(
+                pointerOffset,
+                new IntegerFormat(
+                    ByteLength.Bytes4,
+                    ByteSignedness.Unsigned,
+                    ByteOrder.LittleEndian),
+                addr);
         }
     }
 }
