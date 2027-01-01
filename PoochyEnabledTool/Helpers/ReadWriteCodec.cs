@@ -5,7 +5,7 @@ namespace PoochyEnabledTool.Helpers
     public static class ReadWriteCodec
     {
         public static long ReadLong(
-            this byte[] source,
+            byte[] source,
             int offset,
             ByteFormat format)
         {
@@ -57,32 +57,66 @@ namespace PoochyEnabledTool.Helpers
         }
 
         public static int ReadPointer(
-            this byte[] source,
+            byte[] source,
             int pointerOffset)
         {
-            long addr = ReadLong(
+            long address = ReadLong(
                 source,
                 pointerOffset,
-                ByteFormat.ForPointer);
+                ByteFormat.Pointer);
 
-            return addr == 0L // null pointer
+            return address == 0L // null pointer
                     ? InvalidConstant.Val
-                    : (int)(addr - BinaryConstant.BaseAddr);
+                    : (int)(address - BinaryConstant.BaseAddr);
         }
 
         public static void WritePointer(
-            this byte[] source,
+            this byte[] buffer,
             int pointerOffset,
             int value)
         {
-            long addr = value == InvalidConstant.Val
+            long address = value == InvalidConstant.Val
                 ? 0L
                 : value + BinaryConstant.BaseAddr;
 
-            source.WriteLong(
+            buffer.WriteLong(
                 pointerOffset,
-                ByteFormat.ForPointer,
-                addr);
+                ByteFormat.Pointer,
+                address);
+        }
+
+        public static long ReadBit(
+            byte[] source,
+            int offset,
+            ByteLength length,
+            BitThreshold threshold)
+        {
+            long packed = ReadLong(
+                source,
+                offset,
+                ByteFormat.Bit(length));
+
+            return ValueConverter.GetBitValue(packed, threshold);
+        }
+
+        public static void WriteBit(
+            this byte[] buffer,
+            int offset,
+            ByteLength length,
+            BitThreshold threshold,
+            long value)
+        {
+            long packed = ReadLong(
+                buffer,
+                offset,
+                ByteFormat.Bit(length));
+
+            ValueConverter.SetBitValue(ref packed, threshold, value);
+
+            buffer.WriteLong(
+                offset,
+                ByteFormat.Bit(length),
+                packed);
         }
     }
 }

@@ -53,4 +53,18 @@ namespace PoochyEnabledTool.Helpers
         Max,
         Allowed,
     }
+
+    public readonly struct BitThreshold
+    {
+        public int Offset { get; }
+        public int Length { get; }
+
+        public BitThreshold(
+            int offset,
+            int length)
+        {
+            Offset = offset;
+            Length = length;
+        }
+    }
 }

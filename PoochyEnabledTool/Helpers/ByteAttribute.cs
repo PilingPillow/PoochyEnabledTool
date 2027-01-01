@@ -1,4 +1,6 @@
-﻿namespace PoochyEnabledTool.Helpers
+﻿using System.Collections.Generic;
+
+namespace PoochyEnabledTool.Helpers
 {
     public readonly struct StringAttribute
     {
@@ -14,20 +16,18 @@
         }
     }
 
-    public readonly struct BitAttribute
+    public sealed class BitAttribute
     {
-        public string Name { get; }
-        public int Offset { get; }
-        public int Length { get; }
+        private readonly Dictionary<string, BitThreshold> _thresholds = 
+            new Dictionary<string, BitThreshold>();
 
         public BitAttribute(
             string name,
-            int offset, 
-            int length)
+            BitThreshold threshold)
         {
-            Name = name;
-            Offset = offset;
-            Length = length;
+            _thresholds[name] = threshold;
         }
+
+        public BitThreshold this[string name] => _thresholds[name];
     }
 }
