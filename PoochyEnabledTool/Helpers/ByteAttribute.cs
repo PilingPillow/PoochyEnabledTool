@@ -18,15 +18,15 @@ namespace PoochyEnabledTool.Helpers
 
     public sealed class BitAttribute
     {
-        private readonly Dictionary<string, BitThreshold> _thresholds = 
-            new Dictionary<string, BitThreshold>();
+        private readonly Dictionary<string, BitThreshold> _thresholds = null;
 
-        public BitAttribute(
-            string name,
-            BitThreshold threshold)
+        public BitAttribute()
         {
-            _thresholds[name] = threshold;
+            _thresholds = new Dictionary<string, BitThreshold>();
         }
+
+        public void Add(string name, BitThreshold threshold) =>
+            _thresholds[name] = threshold;
 
         public BitThreshold this[string name] => _thresholds[name];
     }
