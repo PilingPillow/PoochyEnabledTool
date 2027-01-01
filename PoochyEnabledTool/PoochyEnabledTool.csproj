@@ -57,7 +57,7 @@
     </Compile>
     <Compile Include="Helpers\FormatDefinitions.cs" />
     <Compile Include="Helpers\ReadWriteCodec.cs" />
-    <Compile Include="Helpers\ReadWriteFormats.cs" />
+    <Compile Include="Helpers\ByteFormats.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utilities\Constants.cs" />

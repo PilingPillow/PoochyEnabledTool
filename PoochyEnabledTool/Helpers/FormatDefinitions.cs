@@ -1,20 +1,48 @@
-﻿namespace PoochyEnabledTool.Helpers
+﻿using PoochyEnabledTool.Utilities;
+
+namespace PoochyEnabledTool.Helpers
 {
-    public enum ByteLength : byte
+    public enum ByteLength
     {
-        Bytes1 = 1,
-        Bytes2,
-        Bytes3,
-        Bytes4,
+        Byte,
+        SByte,
+        UInt16,
+        Int16,
+        UInt32,
+        Int32,
+        Variable,
     }
 
-    public enum ByteSignedness : byte
+    public static class ByteLengthExtensions
     {
-        Signed,
-        Unsigned,
+        public static int GetLength(this ByteLength length)
+        {
+            switch (length)
+            {
+                case ByteLength.Byte:
+                case ByteLength.SByte:
+                    return sizeof(byte);
+
+                case ByteLength.UInt16:
+                case ByteLength.Int16:
+                    return sizeof(ushort);
+
+                case ByteLength.UInt32:
+                case ByteLength.Int32:
+                    return sizeof(uint);
+
+                default:
+                    return InvalidConstant.Val;
+            }
+        }
+
+        public static bool IsSigned(this ByteLength length) =>
+            length is ByteLength.SByte 
+            || length is ByteLength.Int16 
+            || length is ByteLength.Int32;
     }
 
-    public enum ByteOrder : byte
+    public enum ByteOrder
     {
         LittleEndian,
         BigEndian,

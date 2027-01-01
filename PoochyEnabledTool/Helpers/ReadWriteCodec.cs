@@ -7,9 +7,9 @@ namespace PoochyEnabledTool.Helpers
         public static long ReadLong(
             this byte[] source,
             int offset,
-            IntegerFormat format)
+            ByteFormats format)
         {
-            int length = (int)format.Length;
+            int length = format.Length.GetLength();
             long value = 0;
 
             // Order
@@ -29,7 +29,7 @@ namespace PoochyEnabledTool.Helpers
             }
 
             // Signedness
-            if (format.Signedness == ByteSignedness.Unsigned)
+            if (!format.Length.IsSigned())
             {
                 return value;
             }
@@ -41,10 +41,10 @@ namespace PoochyEnabledTool.Helpers
         public static void WriteLong(
             this byte[] buffer,
             int offset,
-            IntegerFormat format,
+            ByteFormats format,
             long value)
         {
-            int length = (int)format.Length;
+            int length = format.Length.GetLength();
 
             for (int i = 0; i < length; i++)
             {
@@ -63,7 +63,7 @@ namespace PoochyEnabledTool.Helpers
             long addr = ReadLong(
                 source,
                 pointerOffset,
-                IntegerFormat.PointerFormat);
+                ByteFormats.PointerFormat);
 
             return addr == 0L // null pointer
                     ? InvalidConstant.Val
@@ -81,7 +81,7 @@ namespace PoochyEnabledTool.Helpers
 
             source.WriteLong(
                 pointerOffset,
-                IntegerFormat.PointerFormat,
+                ByteFormats.PointerFormat,
                 addr);
         }
     }
