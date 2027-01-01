@@ -55,5 +55,24 @@ namespace PoochyEnabledTool.Helpers
                 buffer[offset + i] = (byte)(value >> shift);
             }
         }
+
+        public static int ReadPointer(
+            this byte[] source,
+            int pointerOffset)
+        {
+            long addr = ReadLong(
+                source,
+                pointerOffset,
+                new IntegerFormat(
+                    ByteLength.Bytes4,
+                    ByteSignedness.Unsigned,
+                    ByteOrder.LittleEndian));
+
+            return addr == 0L // null pointer
+                || addr < BinaryConstant.BaseAddr
+                || BinaryConstant.EndAddr < addr
+                    ? InvalidConstant.Val
+                    : (int)(addr - BinaryConstant.BaseAddr);
+        }
     }
 }
