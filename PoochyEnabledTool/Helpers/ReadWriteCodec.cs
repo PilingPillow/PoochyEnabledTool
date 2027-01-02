@@ -63,7 +63,7 @@ namespace PoochyEnabledTool.Helpers
             long address = ReadLong(
                 source,
                 pointerOffset,
-                ByteFormat.Pointer);
+                ByteFormat.Pointer());
 
             return address == 0L // null pointer
                     ? InvalidConstant.Val
@@ -82,7 +82,7 @@ namespace PoochyEnabledTool.Helpers
             WriteLong(
                 buffer,
                 pointerOffset,
-                ByteFormat.Pointer,
+                ByteFormat.Pointer(),
                 address);
         }
 

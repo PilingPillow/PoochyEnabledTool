@@ -13,10 +13,10 @@
             Order = order;
         }
 
-        public static ByteFormat Pointer => 
+        public static ByteFormat Pointer() => 
             new ByteFormat(ByteLength.UInt32, ByteOrder.LittleEndian);
 
-        public static ByteFormat String =>
+        public static ByteFormat String() =>
             new ByteFormat(ByteLength.Variable, ByteOrder.BigEndian);
 
         public static ByteFormat Bit(ByteLength length) =>
