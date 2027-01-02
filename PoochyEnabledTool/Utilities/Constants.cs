@@ -22,6 +22,15 @@
         public const byte Terminator = 0xFF;
     }
 
+    public static class SymbolConstant
+    {
+        public const char Equal = '=';
+        public const char OpenParenthesis = '(';
+        public const char CloseParenthesis = ')';
+        public const char Period = '.';
+        public const char Comma = ',';
+    }
+
     public static class InvalidConstant
     {
         public const int Val = -1;
