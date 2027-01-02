@@ -4,6 +4,10 @@ namespace PoochyEnabledTool.Helpers
 {
     public static class ReadWriteCodec
     {
+        /*
+         * Methods related to string are found in CharMapping.
+         * */
+
         public static long ReadLong(
             byte[] source,
             int offset,
