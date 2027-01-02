@@ -11,7 +11,7 @@ namespace PoochyEnabledTool.Utilities
 
         // File
         private const string ConfigFileName = "Config.cs";
-        private const string CharmapFileName = "Charmap.cs";
+        private const string CharmapFileName = "charmap.tbl";
 
         public static string ConfigFile =>
             Path.Combine(Application.StartupPath, IniFolderName, ConfigFileName);

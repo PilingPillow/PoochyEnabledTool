@@ -30,6 +30,8 @@ namespace PoochyEnabledTool.Forms
             InitializeComponent();
             InitializeControls();
             InitializeEventHandlers();
+
+            UpdateMainFormUI();
         }
 
         private void InitializeControls()
@@ -60,7 +62,6 @@ namespace PoochyEnabledTool.Forms
                             ofd.FileName, 
                             Paths.ConfigFile,
                             Paths.CharmapFile);
-                        _commonData.Load();
 
                         UpdateMainFormUI();
                     }
@@ -70,13 +71,14 @@ namespace PoochyEnabledTool.Forms
                 h => tsmiClearRom.Click -= h,
                 (_, __) =>
                 {
-                    // Close opened tool forms
+                    // Close opened tools
                     foreach (var form in _openedTools.Values.ToList())
                     {
                         form.Close();
                     }
 
                     _commonData.Clear();
+                    _commonData = null;
 
                     UpdateMainFormUI();
                 });
@@ -118,7 +120,7 @@ namespace PoochyEnabledTool.Forms
 
         private void UpdateMainFormUI()
         {
-            bool isRomLoaded = _commonData.IsRomLoaded;
+            bool isRomLoaded = _commonData != null;
             bool isEditorOpen = _editorGroupManager != null;
 
             // Before ROM load and editor launch
@@ -135,6 +137,109 @@ namespace PoochyEnabledTool.Forms
             lstHistory.Enabled = isRomLoaded;
             tsmiHistory.Enabled = isRomLoaded;
             tsmiTools.Enabled = isRomLoaded;
+        }
+
+        private void SaveFunc_Click(object sender, EventArgs e)
+        {
+            var item = (ToolStripMenuItem)sender;
+            var mode = (SaveMode)item.Tag;
+
+            if (mode == SaveMode.SaveOver)
+            {
+                SaveRom(_commonData.RomPath);
+            }
+            else if (mode == SaveMode.SaveAs)
+            {
+                using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+                {
+                    saveFileDialog.Filter = FilterConstant.RomFile;
+                    saveFileDialog.FileName = Path.GetFileName(_commonData.RomPath);
+
+                    if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                    {
+                        SaveRom(saveFileDialog.FileName);
+                        _commonData.UpdateRomPath(saveFileDialog.FileName);
+                    }
+                }
+            }
+
+            void SaveRom(string path)
+            {
+                try
+                {
+                    File.WriteAllBytes(path, _commonData.RomData);
+                    MessageBox.Show(
+                        "Saved successfully.",
+                        "Save Complete",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        ex.Message,
+                        "Save Failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void ToolMenuItem_Click(object sender, EventArgs e)
+        {
+            var item = (ToolStripMenuItem)sender;
+
+            // If the tool is already open
+            if (_openedTools.TryGetValue(item, out Form existingForm))
+            {
+                existingForm.Activate();
+                return;
+            }
+
+            // Remove the "tsmi" prefix
+            string toolName = item.Name.Substring(PrefixConstant.MenuItem.Length);
+
+            Type formType = Assembly
+                .GetExecutingAssembly()
+                .GetTypes()
+                .FirstOrDefault(t => t.Name == toolName);
+            if (formType == null)
+            {
+                return;
+            }
+            var toolForm = (Form)Activator.CreateInstance(formType);
+            _openedTools[item] = toolForm;
+            item.Checked = true;
+
+            // Clear the checked state when the form closes
+            toolForm.FormClosed += (_, __) =>
+            {
+                _openedTools.Remove(item);
+                item.Checked = false;
+            };
+
+            toolForm.Show(this);
+        }
+
+        private void EditorButton_Click(object sender, EventArgs e)
+        {
+            // Remove the "btn" prefix
+            var btn = (Button)sender;
+            string groupName = btn.Name.Substring(PrefixConstant.Button.Length);
+
+            // Get the group name
+            var group = (EditorGroup)Enum.Parse(typeof(EditorGroup), groupName);
+
+            // Create the form group
+            _editorGroupManager = new EditorGroupManager(this, group);
+            _editorGroupManager.Closed += (_, __) =>
+            {
+                _editorGroupManager = null;
+                UpdateMainFormUI();
+            };
+            _editorGroupManager.ShowFormGroup();
+
+            UpdateMainFormUI();
         }
     }
 }
