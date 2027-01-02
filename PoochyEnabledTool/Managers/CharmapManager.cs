@@ -8,7 +8,7 @@ using PoochyEnabledTool.Utilities;
 
 namespace PoochyEnabledTool.Managers
 {
-    public sealed class CharMapping
+    public sealed class CharmapManager
     {
         public sealed class TrieNode<TKey, TValue>
         {
@@ -27,7 +27,7 @@ namespace PoochyEnabledTool.Managers
         private readonly TrieNode<byte, string> _byteTrieRoot = new TrieNode<byte, string>();
         private readonly TrieNode<char, byte[]> _stringTrieRoot = new TrieNode<char, byte[]>();
 
-        public CharMapping(string filePath)
+        public CharmapManager(string filePath)
         {
             foreach (string line in File.ReadLines(filePath, Encoding.UTF8))
             {

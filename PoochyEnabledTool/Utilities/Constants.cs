@@ -50,4 +50,12 @@
         public const int Val = 1;
         public const int PartsCount = 2;
     }
+
+    public static class FilterConstant
+    {
+        public const string RomFile = "ROM Files|*.gba";
+        public const string BinImportExport = "BIN Files (*.bin)|*.bin";
+        public const string ImageImport = "Image Files (*.png;*.bmp)|*.png;*.bmp";
+        public const string ImageExport = "PNG Image (*.png)|*.png|BMP Image (*.bmp)|*.bmp";
+    }
 }

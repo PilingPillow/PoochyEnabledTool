@@ -7,7 +7,7 @@ using PoochyEnabledTool.Utilities;
 
 namespace PoochyEnabledTool.Managers
 {
-    public sealed class Configuration
+    public sealed class ConfigHolder
     {
         private readonly Dictionary<string, int> _intCache = new Dictionary<string, int>();
         private readonly Dictionary<string, bool> _boolCache = new Dictionary<string, bool>();
@@ -40,7 +40,7 @@ namespace PoochyEnabledTool.Managers
             ToDo,
         }
 
-        public Configuration(string filePath, byte[] source)
+        public ConfigHolder(string filePath, byte[] source)
         {
             foreach (string line in File.ReadLines(filePath, Encoding.UTF8))
             {

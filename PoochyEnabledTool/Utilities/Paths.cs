@@ -10,9 +10,12 @@ namespace PoochyEnabledTool.Utilities
         private const string DefFolderName = "def";
 
         // File
-        private const string SettingsFileName = "settings.cs";
+        private const string ConfigFileName = "Config.cs";
+        private const string CharmapFileName = "Charmap.cs";
 
-        public static string SettingsFile =>
-            Path.Combine(Application.StartupPath, IniFolderName, SettingsFileName);
+        public static string ConfigFile =>
+            Path.Combine(Application.StartupPath, IniFolderName, ConfigFileName);
+        public static string CharmapFile =>
+            Path.Combine(Application.StartupPath, IniFolderName, CharmapFileName);
     }
 }

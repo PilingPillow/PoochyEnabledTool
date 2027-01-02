@@ -57,12 +57,13 @@
     </Compile>
     <Compile Include="Helpers\ByteAttribute.cs" />
     <Compile Include="Helpers\ByteDefinitions.cs" />
+    <Compile Include="Helpers\Controls\ControlHelper.cs" />
     <Compile Include="Helpers\ReadWriteCodec.cs" />
     <Compile Include="Helpers\ByteFormat.cs" />
     <Compile Include="Helpers\ValueConverter.cs" />
-    <Compile Include="Managers\CharMapping.cs" />
+    <Compile Include="Managers\CharmapManager.cs" />
     <Compile Include="Managers\CommonData.cs" />
-    <Compile Include="Managers\Configuration.cs" />
+    <Compile Include="Managers\ConfigHolder.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utilities\Constants.cs" />
