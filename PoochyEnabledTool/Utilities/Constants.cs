@@ -43,4 +43,11 @@
         public const int Val = -1;
         public const string Str = "Invalid";
     }
+
+    public static class KvpConstant
+    {
+        public const int Key = 0;
+        public const int Val = 1;
+        public const int PartsCount = 2;
+    }
 }

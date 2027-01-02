@@ -60,6 +60,7 @@
     <Compile Include="Helpers\ReadWriteCodec.cs" />
     <Compile Include="Helpers\ByteFormat.cs" />
     <Compile Include="Helpers\ValueConverter.cs" />
+    <Compile Include="Managers\CharMapping.cs" />
     <Compile Include="Managers\Configuration.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
