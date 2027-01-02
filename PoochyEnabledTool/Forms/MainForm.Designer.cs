@@ -44,6 +44,13 @@ namespace PoochyEnabledTool.Forms
             this.tsmiFreeSpaceFinder = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiTilesetNoCalculator = new System.Windows.Forms.ToolStripMenuItem();
             this.grpEditors = new System.Windows.Forms.GroupBox();
+            this.btnBattleBackground = new System.Windows.Forms.Button();
+            this.btnTrade = new System.Windows.Forms.Button();
+            this.btnTrainerList = new System.Windows.Forms.Button();
+            this.btnTrainerSprite = new System.Windows.Forms.Button();
+            this.btnTrainerClass = new System.Windows.Forms.Button();
+            this.btnMailText = new System.Windows.Forms.Button();
+            this.btnItem = new System.Windows.Forms.Button();
             this.btnAtlas = new System.Windows.Forms.Button();
             this.btnOverworld = new System.Windows.Forms.Button();
             this.btnTileset = new System.Windows.Forms.Button();
@@ -59,13 +66,6 @@ namespace PoochyEnabledTool.Forms
             this.btnNationalPokedex = new System.Windows.Forms.Button();
             this.btnPokemon = new System.Windows.Forms.Button();
             this.lstHistory = new System.Windows.Forms.ListBox();
-            this.btnMailText = new System.Windows.Forms.Button();
-            this.btnItem = new System.Windows.Forms.Button();
-            this.btnBattleBackground = new System.Windows.Forms.Button();
-            this.btnTrade = new System.Windows.Forms.Button();
-            this.btnTrainerList = new System.Windows.Forms.Button();
-            this.btnTrainerSprite = new System.Windows.Forms.Button();
-            this.btnTrainerClass = new System.Windows.Forms.Button();
             this.msMain.SuspendLayout();
             this.grpEditors.SuspendLayout();
             this.SuspendLayout();
@@ -99,14 +99,16 @@ namespace PoochyEnabledTool.Forms
             // 
             this.tsmiLoadRom.Name = "tsmiLoadRom";
             this.tsmiLoadRom.Padding = new System.Windows.Forms.Padding(0);
-            this.tsmiLoadRom.Size = new System.Drawing.Size(130, 20);
+            this.tsmiLoadRom.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.O)));
+            this.tsmiLoadRom.Size = new System.Drawing.Size(180, 20);
             this.tsmiLoadRom.Text = "Load ROM";
             // 
             // tsmiClearRom
             // 
             this.tsmiClearRom.Name = "tsmiClearRom";
             this.tsmiClearRom.Padding = new System.Windows.Forms.Padding(0);
-            this.tsmiClearRom.Size = new System.Drawing.Size(130, 20);
+            this.tsmiClearRom.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.R)));
+            this.tsmiClearRom.Size = new System.Drawing.Size(180, 20);
             this.tsmiClearRom.Text = "Clear ROM";
             // 
             // tsmiSave
@@ -123,14 +125,17 @@ namespace PoochyEnabledTool.Forms
             // 
             this.tsmiSaveAs.Name = "tsmiSaveAs";
             this.tsmiSaveAs.Padding = new System.Windows.Forms.Padding(0);
-            this.tsmiSaveAs.Size = new System.Drawing.Size(126, 20);
+            this.tsmiSaveAs.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
+            this.tsmiSaveAs.Size = new System.Drawing.Size(197, 20);
             this.tsmiSaveAs.Text = "Save As";
             // 
             // tsmiSaveOver
             // 
             this.tsmiSaveOver.Name = "tsmiSaveOver";
             this.tsmiSaveOver.Padding = new System.Windows.Forms.Padding(0);
-            this.tsmiSaveOver.Size = new System.Drawing.Size(126, 20);
+            this.tsmiSaveOver.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+            | System.Windows.Forms.Keys.S)));
+            this.tsmiSaveOver.Size = new System.Drawing.Size(197, 20);
             this.tsmiSaveOver.Text = "Save Over";
             // 
             // tsmiHistory
@@ -147,14 +152,16 @@ namespace PoochyEnabledTool.Forms
             // 
             this.tsmiUndo.Name = "tsmiUndo";
             this.tsmiUndo.Padding = new System.Windows.Forms.Padding(0);
-            this.tsmiUndo.Size = new System.Drawing.Size(103, 20);
+            this.tsmiUndo.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Z)));
+            this.tsmiUndo.Size = new System.Drawing.Size(180, 20);
             this.tsmiUndo.Text = "Undo";
             // 
             // tsmiRedo
             // 
             this.tsmiRedo.Name = "tsmiRedo";
             this.tsmiRedo.Padding = new System.Windows.Forms.Padding(0);
-            this.tsmiRedo.Size = new System.Drawing.Size(103, 20);
+            this.tsmiRedo.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Y)));
+            this.tsmiRedo.Size = new System.Drawing.Size(180, 20);
             this.tsmiRedo.Text = "Redo";
             // 
             // tsmiTools
@@ -212,6 +219,76 @@ namespace PoochyEnabledTool.Forms
             this.grpEditors.TabIndex = 1;
             this.grpEditors.TabStop = false;
             this.grpEditors.Text = "Editors";
+            // 
+            // btnBattleBackground
+            // 
+            this.btnBattleBackground.Location = new System.Drawing.Point(300, 238);
+            this.btnBattleBackground.Margin = new System.Windows.Forms.Padding(0);
+            this.btnBattleBackground.Name = "btnBattleBackground";
+            this.btnBattleBackground.Size = new System.Drawing.Size(128, 23);
+            this.btnBattleBackground.TabIndex = 20;
+            this.btnBattleBackground.Text = "Battle Background";
+            this.btnBattleBackground.UseVisualStyleBackColor = true;
+            // 
+            // btnTrade
+            // 
+            this.btnTrade.Location = new System.Drawing.Point(300, 208);
+            this.btnTrade.Margin = new System.Windows.Forms.Padding(0);
+            this.btnTrade.Name = "btnTrade";
+            this.btnTrade.Size = new System.Drawing.Size(128, 23);
+            this.btnTrade.TabIndex = 19;
+            this.btnTrade.Text = "Trade";
+            this.btnTrade.UseVisualStyleBackColor = true;
+            // 
+            // btnTrainerList
+            // 
+            this.btnTrainerList.Location = new System.Drawing.Point(300, 178);
+            this.btnTrainerList.Margin = new System.Windows.Forms.Padding(0);
+            this.btnTrainerList.Name = "btnTrainerList";
+            this.btnTrainerList.Size = new System.Drawing.Size(128, 23);
+            this.btnTrainerList.TabIndex = 18;
+            this.btnTrainerList.Text = "Trainer List";
+            this.btnTrainerList.UseVisualStyleBackColor = true;
+            // 
+            // btnTrainerSprite
+            // 
+            this.btnTrainerSprite.Location = new System.Drawing.Point(300, 148);
+            this.btnTrainerSprite.Margin = new System.Windows.Forms.Padding(0);
+            this.btnTrainerSprite.Name = "btnTrainerSprite";
+            this.btnTrainerSprite.Size = new System.Drawing.Size(128, 23);
+            this.btnTrainerSprite.TabIndex = 17;
+            this.btnTrainerSprite.Text = "Trainer Sprite";
+            this.btnTrainerSprite.UseVisualStyleBackColor = true;
+            // 
+            // btnTrainerClass
+            // 
+            this.btnTrainerClass.Location = new System.Drawing.Point(300, 118);
+            this.btnTrainerClass.Margin = new System.Windows.Forms.Padding(0);
+            this.btnTrainerClass.Name = "btnTrainerClass";
+            this.btnTrainerClass.Size = new System.Drawing.Size(128, 23);
+            this.btnTrainerClass.TabIndex = 16;
+            this.btnTrainerClass.Text = "Trainer Class";
+            this.btnTrainerClass.UseVisualStyleBackColor = true;
+            // 
+            // btnMailText
+            // 
+            this.btnMailText.Location = new System.Drawing.Point(300, 58);
+            this.btnMailText.Margin = new System.Windows.Forms.Padding(0);
+            this.btnMailText.Name = "btnMailText";
+            this.btnMailText.Size = new System.Drawing.Size(128, 23);
+            this.btnMailText.TabIndex = 15;
+            this.btnMailText.Text = "Mail Text";
+            this.btnMailText.UseVisualStyleBackColor = true;
+            // 
+            // btnItem
+            // 
+            this.btnItem.Location = new System.Drawing.Point(300, 28);
+            this.btnItem.Margin = new System.Windows.Forms.Padding(0);
+            this.btnItem.Name = "btnItem";
+            this.btnItem.Size = new System.Drawing.Size(128, 23);
+            this.btnItem.TabIndex = 14;
+            this.btnItem.Text = "Item";
+            this.btnItem.UseVisualStyleBackColor = true;
             // 
             // btnAtlas
             // 
@@ -363,76 +440,6 @@ namespace PoochyEnabledTool.Forms
             this.lstHistory.ScrollAlwaysVisible = true;
             this.lstHistory.Size = new System.Drawing.Size(448, 124);
             this.lstHistory.TabIndex = 2;
-            // 
-            // btnMailText
-            // 
-            this.btnMailText.Location = new System.Drawing.Point(300, 58);
-            this.btnMailText.Margin = new System.Windows.Forms.Padding(0);
-            this.btnMailText.Name = "btnMailText";
-            this.btnMailText.Size = new System.Drawing.Size(128, 23);
-            this.btnMailText.TabIndex = 15;
-            this.btnMailText.Text = "Mail Text";
-            this.btnMailText.UseVisualStyleBackColor = true;
-            // 
-            // btnItem
-            // 
-            this.btnItem.Location = new System.Drawing.Point(300, 28);
-            this.btnItem.Margin = new System.Windows.Forms.Padding(0);
-            this.btnItem.Name = "btnItem";
-            this.btnItem.Size = new System.Drawing.Size(128, 23);
-            this.btnItem.TabIndex = 14;
-            this.btnItem.Text = "Item";
-            this.btnItem.UseVisualStyleBackColor = true;
-            // 
-            // btnBattleBackground
-            // 
-            this.btnBattleBackground.Location = new System.Drawing.Point(300, 238);
-            this.btnBattleBackground.Margin = new System.Windows.Forms.Padding(0);
-            this.btnBattleBackground.Name = "btnBattleBackground";
-            this.btnBattleBackground.Size = new System.Drawing.Size(128, 23);
-            this.btnBattleBackground.TabIndex = 20;
-            this.btnBattleBackground.Text = "Battle Background";
-            this.btnBattleBackground.UseVisualStyleBackColor = true;
-            // 
-            // btnTrade
-            // 
-            this.btnTrade.Location = new System.Drawing.Point(300, 208);
-            this.btnTrade.Margin = new System.Windows.Forms.Padding(0);
-            this.btnTrade.Name = "btnTrade";
-            this.btnTrade.Size = new System.Drawing.Size(128, 23);
-            this.btnTrade.TabIndex = 19;
-            this.btnTrade.Text = "Trade";
-            this.btnTrade.UseVisualStyleBackColor = true;
-            // 
-            // btnTrainerList
-            // 
-            this.btnTrainerList.Location = new System.Drawing.Point(300, 178);
-            this.btnTrainerList.Margin = new System.Windows.Forms.Padding(0);
-            this.btnTrainerList.Name = "btnTrainerList";
-            this.btnTrainerList.Size = new System.Drawing.Size(128, 23);
-            this.btnTrainerList.TabIndex = 18;
-            this.btnTrainerList.Text = "Trainer List";
-            this.btnTrainerList.UseVisualStyleBackColor = true;
-            // 
-            // btnTrainerSprite
-            // 
-            this.btnTrainerSprite.Location = new System.Drawing.Point(300, 148);
-            this.btnTrainerSprite.Margin = new System.Windows.Forms.Padding(0);
-            this.btnTrainerSprite.Name = "btnTrainerSprite";
-            this.btnTrainerSprite.Size = new System.Drawing.Size(128, 23);
-            this.btnTrainerSprite.TabIndex = 17;
-            this.btnTrainerSprite.Text = "Trainer Sprite";
-            this.btnTrainerSprite.UseVisualStyleBackColor = true;
-            // 
-            // btnTrainerClass
-            // 
-            this.btnTrainerClass.Location = new System.Drawing.Point(300, 118);
-            this.btnTrainerClass.Margin = new System.Windows.Forms.Padding(0);
-            this.btnTrainerClass.Name = "btnTrainerClass";
-            this.btnTrainerClass.Size = new System.Drawing.Size(128, 23);
-            this.btnTrainerClass.TabIndex = 16;
-            this.btnTrainerClass.Text = "Trainer Class";
-            this.btnTrainerClass.UseVisualStyleBackColor = true;
             // 
             // MainForm
             // 
