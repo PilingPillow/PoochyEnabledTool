@@ -39,7 +39,7 @@ namespace PoochyEnabledTool.Helpers
         }
 
         public static void WriteLong(
-            this byte[] buffer,
+            byte[] buffer,
             int offset,
             ByteFormat format,
             long value)
@@ -71,7 +71,7 @@ namespace PoochyEnabledTool.Helpers
         }
 
         public static void WritePointer(
-            this byte[] buffer,
+            byte[] buffer,
             int pointerOffset,
             int value)
         {
@@ -79,7 +79,8 @@ namespace PoochyEnabledTool.Helpers
                 ? 0L
                 : value + BinaryConstant.BaseAddr;
 
-            buffer.WriteLong(
+            WriteLong(
+                buffer,
                 pointerOffset,
                 ByteFormat.Pointer,
                 address);
@@ -100,7 +101,7 @@ namespace PoochyEnabledTool.Helpers
         }
 
         public static void WriteBit(
-            this byte[] buffer,
+            byte[] buffer,
             int offset,
             ByteLength length,
             BitThreshold threshold,
@@ -113,7 +114,8 @@ namespace PoochyEnabledTool.Helpers
 
             ValueConverter.SetBitValue(ref packed, threshold, value);
 
-            buffer.WriteLong(
+            WriteLong(
+                buffer,
                 offset,
                 ByteFormat.Bit(length),
                 packed);

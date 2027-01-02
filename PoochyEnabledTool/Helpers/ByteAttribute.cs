@@ -28,6 +28,7 @@ namespace PoochyEnabledTool.Helpers
         public void Add(string name, BitThreshold threshold) =>
             _thresholds[name] = threshold;
 
-        public BitThreshold this[string name] => _thresholds[name];
+        public BitThreshold this[string name] =>
+            _thresholds[name];
     }
 }
