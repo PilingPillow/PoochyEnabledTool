@@ -18,16 +18,16 @@ namespace PoochyEnabledTool.Managers
         private sealed class ConfigContext
         {
             public string Key { get; }
-            public InterpType Kind { get; }
+            public InterpType Type { get; }
             public string Arg { get; }
 
             public ConfigContext(
                 string key,
-                InterpType kind,
+                InterpType type,
                 string arg)
             {
                 Key = key;
-                Kind = kind;
+                Type = type;
                 Arg = arg;
             }
         }
@@ -49,18 +49,16 @@ namespace PoochyEnabledTool.Managers
                     continue;
                 }
 
-                switch (context.Kind)
+                switch (context.Type)
                 {
                     case InterpType.Value:
-                        int value = ParseToNumber(context.Arg);
+                        int value = ParseToNumberWith0x(context.Arg);
                         _intCache[context.Key] = value;
                         break;
                     case InterpType.Pointer:
-                        int pointer = ParseToNumber(context.Arg);
-                        if (TryReadPointer(source, pointer, out int offset))
-                        {
-                            _intCache[context.Key] = offset;
-                        }
+                        int pointer = ParseToNumberWith0x(context.Arg);
+                        int offset = ReadWriteCodec.ReadPointer(source, pointer);
+                        _intCache[context.Key] = offset;
                         break;
                     case InterpType.Bool:
                         bool result = Convert.ToBoolean(context.Arg);
@@ -76,21 +74,33 @@ namespace PoochyEnabledTool.Managers
         {
             context = null;
 
-            if (!line.TryGetNameAndRightSide(out string name, out string rightSide))
+            var (name, rightSide) = CSharpCodeSplitter.GetNameAndRightSide(line);
+            if (name == string.Empty || rightSide == string.Empty)
             {
                 return false;
             }
 
-            // Get the kind
-            if (!rightSide.TryDivideMethod(out string method, out string arg))
+            var (method, rawArgs) = CSharpCodeSplitter.DivideMethod(rightSide);
+            if (method == string.Empty || rawArgs == string.Empty)
             {
                 return false;
             }
 
-            InterpType kind = (InterpType)Enum.Parse(typeof(InterpType), method);
-
-            context = new ConfigContext(name, kind, arg);
+            InterpType type = (InterpType)Enum.Parse(typeof(InterpType), method);
+            context = new ConfigContext(name, type, rawArgs); // one arg
             return true;
+        }
+
+        private static int ParseToNumberWith0x(string str)
+        {
+            if (str.StartsWith(PrefixConstant.Hex)) // 0x
+            {
+                string hexPart = str.Substring(PrefixConstant.Hex.Length);
+                return ValueConverter.ParseHexToInt(hexPart);
+            }
+
+            // Decimal
+            return Convert.ToInt32(str.RemoveSpace());
         }
     }
 }

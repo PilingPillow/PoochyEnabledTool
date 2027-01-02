@@ -56,7 +56,7 @@ namespace PoochyEnabledTool.Helpers
         public static int ParseHexToInt(this string str) =>
             string.IsNullOrWhiteSpace(str)
                 ? InvalidConstant.Val
-                : Convert.ToInt32(str, BinaryConstant.HexBase);
+                : Convert.ToInt32(str.RemoveSpace(), BinaryConstant.HexBase);
 
         /// <summary>
         /// Converts the integer to a hex string padded to the number of digits.

@@ -31,6 +31,13 @@
         public const char Comma = ',';
     }
 
+    public static class PrefixConstant
+    {
+        public const string Hex = "0x";
+        public const string Button = "btn";
+        public const string MenuItem = "tsmi";
+    }
+
     public static class InvalidConstant
     {
         public const int Val = -1;
