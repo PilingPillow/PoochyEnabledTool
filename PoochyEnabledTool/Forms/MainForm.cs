@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Windows.Forms;
 using PoochyEnabledTool.Helpers.Controls;
 using PoochyEnabledTool.Managers;
+using PoochyEnabledTool.Managers.EditorGroup;
 using PoochyEnabledTool.Utilities;
 
 namespace PoochyEnabledTool.Forms
@@ -15,8 +16,8 @@ namespace PoochyEnabledTool.Forms
     {
         private EventBinder _eventBinder = new EventBinder();
         private CommonData _commonData = null;
-        private EditorGroup _editorGroup = null;
-        private Dictionary<ToolStripMenuItem, Form> _openToolForms = new Dictionary<ToolStripMenuItem, Form>();
+        private EditorGroupManager _editorGroupManager = null;
+        private Dictionary<ToolStripMenuItem, Form> _openedTools = new Dictionary<ToolStripMenuItem, Form>();
 
         private enum SaveMode
         {
@@ -70,7 +71,7 @@ namespace PoochyEnabledTool.Forms
                 (_, __) =>
                 {
                     // Close opened tool forms
-                    foreach (var form in _openToolForms.Values.ToList())
+                    foreach (var form in _openedTools.Values.ToList())
                     {
                         form.Close();
                     }
@@ -118,7 +119,7 @@ namespace PoochyEnabledTool.Forms
         private void UpdateMainFormUI()
         {
             bool isRomLoaded = _commonData.IsRomLoaded;
-            bool isEditorOpen = _editorGroup != null;
+            bool isEditorOpen = _editorGroupManager != null;
 
             // Before ROM load and editor launch
             bool canLoadRom = !isRomLoaded && !isEditorOpen;

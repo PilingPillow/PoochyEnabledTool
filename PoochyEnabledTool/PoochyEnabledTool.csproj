@@ -64,6 +64,9 @@
     <Compile Include="Managers\CharmapManager.cs" />
     <Compile Include="Managers\CommonData.cs" />
     <Compile Include="Managers\ConfigHolder.cs" />
+    <Compile Include="Managers\EditorGroup\EditorGroupData.cs" />
+    <Compile Include="Managers\EditorGroup\EditorGroupDefinitions.cs" />
+    <Compile Include="Managers\EditorGroup\EditorGroupManager.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utilities\Constants.cs" />
