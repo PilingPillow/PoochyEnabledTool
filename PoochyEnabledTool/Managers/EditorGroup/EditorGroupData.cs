@@ -9,11 +9,11 @@ namespace PoochyEnabledTool.Managers.EditorGroup
     {
         // To reload other editors in the same group
         public event EventHandler<IEnumerable<Form>> ReloadRequested = null;
-        public dynamic CommonData = new ExpandoObject();
+        public dynamic GroupData = new ExpandoObject();
 
         public void Clear()
         {
-            var dict = (IDictionary<string, object>)CommonData;
+            var dict = (IDictionary<string, object>)GroupData;
             dict.Clear();
         }
 
